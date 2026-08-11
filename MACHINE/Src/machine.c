@@ -8,7 +8,7 @@ volatile KeyPresstype key_press_type = KEY_NONE;
 
 
 static uint8_t flow_step = 0;
-static uint8_t flow_last_tick = 0;
+static uint32_t flow_last_tick = 0;
 
 void all_led_off(void)
 {
@@ -21,9 +21,9 @@ void all_led_off(void)
 void flow_led_update(void)
 {
     uint32_t now = HAL_GetTick();
-    if (now - flow_last_tick < 250) // 每250ms更新
+    if (now - flow_last_tick < 250){ // 每250ms更新
 
-    return;
+    return;}
     flow_last_tick = now;
 
     LED_OFF(1);
@@ -42,7 +42,7 @@ void state_machine_run(void)
 {
     if(key_press_type != KEY_NONE)
     {
-        Beep_Alarm(3);
+        Beep_Alarm(1);
         if(key_press_type == LONG_PRESS)
     
         {
