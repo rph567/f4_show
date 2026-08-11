@@ -18,12 +18,15 @@
 /* USER CODE END Header */
 /* Includes ------------------------------------------------------------------*/
 #include "main.h"
+#include "tim.h"
 #include "gpio.h"
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include"beep.h"
 #include"led.h"
+#include"EXTI_IRQHandler.h"
+#include"TIM_IRQHandler.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -87,6 +90,8 @@ int main(void)
 
   /* Initialize all configured peripherals */
   MX_GPIO_Init();
+  MX_TIM2_Init();
+  MX_TIM3_Init();
   /* USER CODE BEGIN 2 */
   Beep_Init();
   /* USER CODE END 2 */
@@ -95,8 +100,13 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-    water_led();
-    pin_state = HAL_GPIO_ReadPin(INPUT_GPIO_Port,INPUT_Pin);
+   // water_led();
+   // pin_state = HAL_GPIO_ReadPin(INPUT_GPIO_Port,INPUT_Pin);
+   if(Beep_Trigger)
+   {
+    Beep_Alarm(3);
+    Beep_Trigger = 0;
+   }
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -171,7 +181,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
     HAL_IncTick();
   }
   /* USER CODE BEGIN Callback 1 */
-
+TIM_PeriodElapsedCallback(htim2);
   /* USER CODE END Callback 1 */
 }
 

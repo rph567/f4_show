@@ -9,10 +9,12 @@
                 "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\Drivers\\CMSIS\\Device\\ST\\STM32F4xx\\Include",
                 "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\Drivers\\CMSIS\\Include",
                 "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\HDL\\Inc",
+                "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\IRQ\\Inc",
                 "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\MDK-ARM",
                 "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\Core\\Src",
                 "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\Drivers\\STM32F4xx_HAL_Driver\\Src",
                 "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\HDL\\Src",
+                "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\IRQ\\Src",
                 "${default}"
             ],
             "defines": [
@@ -73,7 +75,36 @@
                 "__GNUC_MINOR__=2",
                 "__GNUC_PATCHLEVEL__=1"
             ],
-            "intelliSenseMode": "${default}"
+            "intelliSenseMode": "${default}",
+            "compilerPath": "C:/MinGW/bin/g++.exe"
+        },
+        {
+            "name": "1",
+            "includePath": [
+                "${workspaceFolder}/**"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE"
+            ],
+            "cStandard": "c11",
+            "cppStandard": "gnu++14",
+            "intelliSenseMode": "windows-gcc-x86"
+        },
+        {
+            "name": "1",
+            "includePath": [
+                "${workspaceFolder}/**"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE"
+            ],
+            "cStandard": "c11",
+            "cppStandard": "gnu++14",
+            "intelliSenseMode": "windows-gcc-x86"
         },
         {
             "name": "1",
