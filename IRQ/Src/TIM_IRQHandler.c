@@ -33,7 +33,7 @@ void TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
             tim_count--;
         }
 
-        if (tim_count >= 1000) {
+        if (tim_count >= 500) {
             dir = 0;
         }else if (tim_count == 0) {
             dir = 1;

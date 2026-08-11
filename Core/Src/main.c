@@ -100,8 +100,8 @@ int main(void)
   /* USER CODE BEGIN WHILE */
   while (1)
   {
-   // water_led();
-   // pin_state = HAL_GPIO_ReadPin(INPUT_GPIO_Port,INPUT_Pin);
+  //  water_led();
+  //  pin_state = HAL_GPIO_ReadPin(INPUT_GPIO_Port,INPUT_Pin);
    if(Beep_Trigger)
    {
     Beep_Alarm(3);
@@ -181,7 +181,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
     HAL_IncTick();
   }
   /* USER CODE BEGIN Callback 1 */
-TIM_PeriodElapsedCallback(htim2);
+  TIM_PeriodElapsedCallback(&htim2);
   /* USER CODE END Callback 1 */
 }
 
