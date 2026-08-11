@@ -27,6 +27,7 @@
 #include"led.h"
 #include"EXTI_IRQHandler.h"
 #include"TIM_IRQHandler.h"
+#include"machine.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -102,16 +103,32 @@ int main(void)
   {
   //  water_led();
   //  pin_state = HAL_GPIO_ReadPin(INPUT_GPIO_Port,INPUT_Pin);
-   if(Beep_Trigger)
+   if(Beep_Trigger && key_press)
    {
-    Beep_Alarm(3);
-    Beep_Trigger = 0;
+    if(HAL_GPIO_ReadPin(INPUT_GPIO_Port,INPUT_Pin) == GPIO_PIN_RESET)
+    {
+      uint32_t hold_time = HAL_GetTick() - key_press_tick;
+      if(hold_time >= 1000){
+        key_press_type = LONG_PRESS;
+      }
+      else if(hold_time >50){
+        key_press_type = SHORT_PRESS;
+      }
+      key_press = 0;
+      Beep_Trigger = 0;
+     
+  
+
    }
+
+
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
   }
+  state_machine_run();
   /* USER CODE END 3 */
+}
 }
 
 /**

@@ -30,4 +30,4 @@ f4_show/main.o: ..\Core\Src\main.c ..\Core\Inc\main.h \
   ..\Drivers\STM32F4xx_HAL_Driver\Inc\stm32f4xx_hal_tim_ex.h \
   ..\Core\Inc\tim.h ..\Core\Inc\gpio.h ..\HDL\Inc\beep.h \
   ..\HDL\Inc\led.h ..\IRQ\Inc\EXTI_IRQHandler.h \
-  ..\IRQ\Inc\TIM_IRQHandler.h
+  ..\IRQ\Inc\TIM_IRQHandler.h ..\MACHINE\Inc\machine.h

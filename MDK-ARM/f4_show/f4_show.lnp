@@ -26,6 +26,7 @@
 "f4_show\led.o"
 "f4_show\exti_irqhandler.o"
 "f4_show\tim_irqhandler.o"
+"f4_show\machine.o"
 --strict --scatter "f4_show\f4_show.sct"
 --summary_stderr --info summarysizes --map --load_addr_map_info --xref --callgraph --symbols
 --info sizes --info totals --info unused --info veneers

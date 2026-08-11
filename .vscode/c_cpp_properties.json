@@ -10,11 +10,13 @@
                 "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\Drivers\\CMSIS\\Include",
                 "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\HDL\\Inc",
                 "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\IRQ\\Inc",
+                "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\MACHINE\\Inc",
                 "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\MDK-ARM",
                 "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\Core\\Src",
                 "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\Drivers\\STM32F4xx_HAL_Driver\\Src",
                 "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\HDL\\Src",
                 "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\IRQ\\Src",
+                "c:\\Users\\76188\\Desktop\\RC培训\\8.11\\f4_show\\MACHINE\\Src",
                 "${default}"
             ],
             "defines": [
