@@ -105,7 +105,7 @@ int main(void)
     //  pin_state = HAL_GPIO_ReadPin(INPUT_GPIO_Port,INPUT_Pin);
     if (Beep_Trigger && key_press)
     {
-      if (HAL_GPIO_ReadPin(INPUT_GPIO_Port, INPUT_Pin) == GPIO_PIN_RESET)
+      if (HAL_GPIO_ReadPin(INPUT_GPIO_Port, INPUT_Pin) == GPIO_PIN_RESET)  //检测当前按键是否仍然按下，如果仍然按下，继续计算hold_time
       {
         uint32_t hold_time = HAL_GetTick() - key_press_tick;
         if (hold_time >= 1000)
@@ -121,14 +121,12 @@ int main(void)
         }
         key_press = 0;
         Beep_Trigger = 0;
-      }
+      }                                                        //如果按键已松开，直接运行状态机
 
-      /* USER CODE END WHILE */
-
-      /* USER CODE BEGIN 3 */
     }
-    state_machine_run();
-    /* USER CODE END 3 */
+    
+        state_machine_run();
+    
   }
 }
 
