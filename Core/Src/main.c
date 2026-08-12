@@ -28,6 +28,7 @@
 #include"led.h"
 #include"EXTI_IRQHandler.h"
 #include"TIM_IRQHandler.h"
+#include"UART_IRQHandler.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -96,6 +97,7 @@ int main(void)
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
   Beep_Init();
+  Uart_Start_Recieve();
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -104,9 +106,9 @@ int main(void)
   {
    // water_led();
    // pin_state = HAL_GPIO_ReadPin(INPUT_GPIO_Port,INPUT_Pin);
-   if(Beep_Trigger)
+   if(Beep_Trigger !=0)
    {
-    Beep_Alarm(3);
+    Beep_Alarm(Beep_Trigger);
     Beep_Trigger = 0;
    }
     /* USER CODE END WHILE */
@@ -183,7 +185,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
     HAL_IncTick();
   }
   /* USER CODE BEGIN Callback 1 */
-TIM_PeriodElapsedCallback(htim2);
+TIM_PeriodElapsedCallback(&htim2);
   /* USER CODE END Callback 1 */
 }
 

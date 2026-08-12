@@ -707,6 +707,11 @@
               <FileType>1</FileType>
               <FilePath>..\IRQ\Src\TIM_IRQHandler.c</FilePath>
             </File>
+            <File>
+              <FileName>UART_IRQHandler.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\IRQ\Src\UART_IRQHandler.c</FilePath>
+            </File>
           </Files>
         </Group>
         <Group>
