@@ -1,11 +1,15 @@
 #include "UART_IRQHandler.h"
 #include "EXTI_IRQHandler.h"
+
 uint8_t rx_buffer[100] = {0};
+uint8_t tx_buffer[100] = {0};
 
 void Uart_Start_Recieve(void)
 {
     //HAL_UART_Receive_IT(&huart1, rx_buffer, 5);
-    HAL_UART_ReceiveToIdle_IT(&huart1,rx_buffer,sizeof(rx_buffer));
+    //HAL_UART_ReceiveToIdle_IT(&huart1,rx_buffer,sizeof(rx_buffer));
+    // HAL_UART_Receive_DMA(&huart1,rx_buffer,5);
+    HAL_UARTEx_ReceiveToIdle_DMA(&huart1,rx_buffer,sizeof(rx_buffer));
 }
 
 // void HAL_UART_RxCpltCallback(UART_HandleTypeDef *huart)
@@ -23,7 +27,8 @@ void Uart_Start_Recieve(void)
 //                 }
 //             }
 //         }
-//         HAL_UART_Receive_IT(&huart1, rx_buffer, 5);
+//         //HAL_UART_Receive_IT(&huart1, rx_buffer, 5);
+//         HAL_UART_Receive_DMA(&huart1,rx_buffer,5);
 //     }
 // }
 
@@ -40,9 +45,17 @@ void HAL_UARTEx_RxEventCallback(UART_HandleTypeDef *huart, uint16_t Size)
                     Beep_Trigger++;
                 }
             }
-            HAL_UART_Transmit(&huart1, rx_buffer, Size, 100);
-        }
 
-        HAL_UART_ReceiveToIdle_IT(&huart1, rx_buffer, sizeof(rx_buffer));
+        }
+                    // 定义包尾
+        
+                    uint8_t tail[4] = {0x00, 0x00, 0x80, 0x7f};
+                    memcpy(tx_buffer, rx_buffer, Size);
+                    memcpy(tx_buffer + Size, tail, sizeof(tail));
+            
+                    HAL_UART_Transmit_DMA(&huart1, tx_buffer, Size + 4);
+
+        //HAL_UART_ReceiveToIdle_IT(&huart1, rx_buffer, sizeof(rx_buffer));
+        HAL_UARTEx_ReceiveToIdle_DMA(&huart1, rx_buffer, sizeof(rx_buffer));
     }
 }

@@ -2,6 +2,7 @@
 "f4_show\startup_stm32f405xx.o"
 "f4_show\main.o"
 "f4_show\gpio.o"
+"f4_show\dma.o"
 "f4_show\tim.o"
 "f4_show\usart.o"
 "f4_show\stm32f4xx_it.o"
