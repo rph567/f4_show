@@ -54,24 +54,25 @@ void MX_CAN1_Init(void)
     Error_Handler();
   }
   /* USER CODE BEGIN CAN1_Init 2 */
-  CAN_FilterTypeDef CAN__FilterConfig;  //定义过滤器
+  CAN_FilterTypeDef CAN__FilterConfig; // 定义过滤器
   /*------------------------------------------过滤器1--------------------------*/
-  CAN__FilterConfig.FilterActivation = ENABLE;                    // 激活过滤器
-  CAN__FilterConfig.SlaveStartFilterBank = 14;                    // CAN1 CAN2的过滤器分割线，0‑13给CAN1，14‑27给CAN2
-  CAN__FilterConfig.FilterBank = 0;                               // 使用第0个过滤器组
-  CAN__FilterConfig.FilterScale = CAN_FILTERSCALE_32BIT;          // 位宽
-  CAN__FilterConfig.FilterMode = CAN_FILTERMODE_IDLIST;           // 模式（列表/掩码） 列表是LIST，掩码是MASK
-  CAN__FilterConfig.FilterFIFOAssignment = CAN_FILTER_FIFO0;      // 用哪个FIFO的信箱 FIFO0
-  //FR0 FR1(32位)
-  CAN__FilterConfig.FilterIdHigh = (0x01020101 << 3)>>16;                  // 基准高位 FR0高16位
-  CAN__FilterConfig.FilterMaskIdHigh = (0x01020201 <<3)>>16;              // 掩码高位 FR1高16位
-  CAN__FilterConfig.FilterIdLow = (0x01020101 <<3)&0xFFFF;                   // 基准低位 FR0低16位
-  CAN__FilterConfig.FilterMaskIdLow = (0x01020201 <<3)&0xFFFF;               // 掩码低位 FR1低16位
-  if (HAL_CAN_ConfigFilter(&hcan1, &CAN__FilterConfig) != HAL_OK) // 应用硬件中
+  CAN__FilterConfig.FilterActivation = ENABLE;               // 激活过滤器
+  CAN__FilterConfig.SlaveStartFilterBank = 14;               // CAN1 CAN2的过滤器分割线，0‑13给CAN1，14‑27给CAN2
+  CAN__FilterConfig.FilterBank = 0;                          // 使用第0个过滤器组
+  CAN__FilterConfig.FilterScale = CAN_FILTERSCALE_32BIT;     // 位宽
+  CAN__FilterConfig.FilterMode = CAN_FILTERMODE_IDLIST;      // 模式（列表/掩码） 列表是LIST，掩码是MASK
+  CAN__FilterConfig.FilterFIFOAssignment = CAN_FILTER_FIFO0; // 用哪个FIFO的信箱 FIFO0
+  // FR0 FR1(32位)
+  uint32_t id1 = (0x01020101 << 3) | 0x06; // 0x0810080E
+  uint32_t id2 = (0x01020201 << 3) | 0x06; // 0x0810081
+
+  CAN__FilterConfig.FilterIdHigh = (id1 >> 16) & 0xFFFF;     // 0x0810
+  CAN__FilterConfig.FilterIdLow = id1 & 0xFFFF;              // 0x080E
+  CAN__FilterConfig.FilterMaskIdHigh = (id2 >> 16) & 0xFFFF; // 0x0810
+  CAN__FilterConfig.FilterMaskIdLow = id2 & 0xFFFF;          // 0x0816
   {
     Error_Handler();
   }
-
 
   if (HAL_CAN_Start(&hcan1) != HAL_OK)
     Error_Handler();

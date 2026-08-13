@@ -2,7 +2,8 @@
 
 CAN_RxHeaderTypeDef RxHeader;
 uint8_t RxData[8];
-
+uint8_t LED_State;
+uint8_t LED_Cmd;
 //  CAN_TxHeaderTypeDef TxHeader;
 //                 uint32_t TxMailbox;                                                   // 用于记录这次发送用掉了哪个邮箱
 //                 uint8_t TxData[8] = {0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07, 0x08}; // 要发送的数据
@@ -15,10 +16,10 @@ uint8_t RxData[8];
 //                 TxHeader.TransmitGlobalTime = DISABLE;    // 禁用时间戳
 
 //                 HAL_CAN_AddTxMessage(&hcan1, &TxHeader, TxData, &TxMailbox);
-void CAN_SendReply(uint32_t id, uint8_t dlc, uint8_t b1, uint8_t b2)
+void CAN_SendReply1(uint32_t id, uint8_t dlc, uint8_t b1, uint8_t b2)
 {
-    CAN_TxHeaderTypeDef TxHeader
-        uint32_t TxMailbox;
+    CAN_TxHeaderTypeDef TxHeader;
+    uint32_t TxMailbox;
     uint8_t TxDate[2] = {b1, b2};
 
     TxHeader.StdId = 0;
@@ -28,10 +29,10 @@ void CAN_SendReply(uint32_t id, uint8_t dlc, uint8_t b1, uint8_t b2)
     TxHeader.DLC = dlc;
     TxHeader.TransmitGlobalTime = DISABLE;
 
-    HAL_CAN_AddTxMessage(% hcan1, &TxHeader, TxDate, &TxMailbox);
+    HAL_CAN_AddTxMessage(&hcan1, &TxHeader, TxDate, &TxMailbox);
 }
 
-void CAN_SendReplyArray(uint32_t id, uint8_t dlc, uint8_t *data)
+void CAN_SendReply2(uint32_t id, uint8_t dlc, uint8_t *data)
 {
     CAN_TxHeaderTypeDef TxHeader;
     uint32_t TxMailbox;
@@ -56,19 +57,19 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
         {
             if (RxHeader.IDE == CAN_ID_EXT) // 拓展帧
             {
-                if (RxHeader.Extid == 0x01020101 && RxHeader.DLC == 1)
+                if (RxHeader.ExtId == 0x01020101 && RxHeader.DLC == 1)
                 {
                     Beep_Trigger = RxData[0];
                 }
-                CAN_SendReply(0x02010101, 2, "O", "K");
+                CAN_SendReply1(0x02010101, 2, 'O', 'K');
             }
-            else if (RxHeader.Extid == 0x01020201 && RxHeader.DLC == 1)
+            else if (RxHeader.ExtId == 0x01020201 && RxHeader.DLC == 1)
             {
                 LED_Cmd = RxData[0];
                 LED_State = RxData[0];
 
-                uint8_t replay[3] = {"O", "K", LED_State};
-                CAN_SendReply(0x02020201, 3, replay);
+                uint8_t replay[3] = {'O', 'K', LED_State};
+                CAN_SendReply2(0x02010201, 3, replay);
             }
         }
     }

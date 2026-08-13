@@ -99,9 +99,12 @@ int main(void)
   MX_USART1_UART_Init();
   MX_CAN1_Init();
   /* USER CODE BEGIN 2 */
+  
   Beep_Init();
   Uart_Start_Recieve();
-  LED_num = 1;
+  uint8_t LED_now = 1;
+  uint8_t LED_State;
+  uint8_t LED_Time;
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -118,25 +121,30 @@ int main(void)
 
     if (LED_State != 0)
     {
-      UINT_32 now = HAL_GetTick();
+      uint32_t now = HAL_GetTick();
       if (now - LED_Time > 250)
       {
         LED_Time = now;
         LED_OFF(1);
         LED_OFF(2);
-        LED_OFF(3);
-        LED_OFF(4);
-        LED_ON(LED_num);
-        LED_num = (LED_num + 1) % 4;
+        if (LED_now == 1)
+        {
+          LED_ON(1);
+        }
+        else
+        {
+          LED_ON(2);
+        }
+
+        LED_now = (LED_now + 1) % 2;
       }
     }
     else
     {
       LED_OFF(1);
       LED_OFF(2);
-      LED_OFF(3);
-      LED_OFF(4);
-      LED_num =0;
+
+      LED_now = 1;
     }
 
     /* USER CODE END WHILE */
