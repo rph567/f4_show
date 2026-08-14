@@ -60,24 +60,25 @@ void HAL_CAN_RxFifo0MsgPendingCallback(CAN_HandleTypeDef *hcan)
                 if (RxHeader.ExtId == 0x01020101 && RxHeader.DLC == 1)
                 {
                     Beep_Trigger = RxData[0];
-                }
-                CAN_SendReply1(0x02010101, 2, 'O', 'K');
-            }
-            else if (RxHeader.ExtId == 0x01020201 && RxHeader.DLC == 1)
-            {
-                LED_Cmd = RxData[0];
-                LED_State = RxData[0];
 
-                uint8_t replay[3] = {'O', 'K', LED_State};
-                CAN_SendReply2(0x02010201, 3, replay);
+                    CAN_SendReply1(0x02010101, 2, 'O', 'K');
+                }
+                else if (RxHeader.ExtId == 0x01020201 && RxHeader.DLC == 1)
+                {
+                    LED_Cmd = RxData[0];
+                    LED_State = RxData[0];
+
+                    uint8_t replay[3] = {'O', 'K', LED_State};
+                    CAN_SendReply2(0x02010201, 3, replay);
+                }
             }
         }
-    }
-    else if (hcan->Instance == CAN2)
-    {
-        if (HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO0, &RxHeader, RxData) == HAL_OK)
+        else if (hcan->Instance == CAN2)
         {
-            // 处理 CAN2 的消息...
+            if (HAL_CAN_GetRxMessage(hcan, CAN_RX_FIFO0, &RxHeader, RxData) == HAL_OK)
+            {
+                // 处理 CAN2 的消息...
+            }
         }
     }
 }

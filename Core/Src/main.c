@@ -104,7 +104,7 @@ int main(void)
   Uart_Start_Recieve();
   uint8_t LED_now = 1;
   uint8_t LED_State;
-  uint8_t LED_Time;
+  uint8_t LED_Time=0;
   /* USER CODE END 2 */
 
   /* Infinite loop */

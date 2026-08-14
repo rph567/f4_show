@@ -70,6 +70,7 @@ void MX_CAN1_Init(void)
   CAN__FilterConfig.FilterIdLow = id1 & 0xFFFF;              // 0x080C
   CAN__FilterConfig.FilterMaskIdHigh = (id2 >> 16) & 0xFFFF; // 0x0810
   CAN__FilterConfig.FilterMaskIdLow = id2 & 0xFFFF;          // 0x100C
+  if (HAL_CAN_ConfigFilter(&hcan1, &CAN_FilterConfig) != HAL_OK)
   {
     Error_Handler();
   }
