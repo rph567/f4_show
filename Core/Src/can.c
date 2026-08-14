@@ -63,13 +63,13 @@ void MX_CAN1_Init(void)
   CAN__FilterConfig.FilterMode = CAN_FILTERMODE_IDLIST;      // 模式（列表/掩码） 列表是LIST，掩码是MASK
   CAN__FilterConfig.FilterFIFOAssignment = CAN_FILTER_FIFO0; // 用哪个FIFO的信箱 FIFO0
   // FR0 FR1(32位)
-  uint32_t id1 = (0x01020101 << 3) | 0x06; // 0x0810080E
-  uint32_t id2 = (0x01020201 << 3) | 0x06; // 0x0810081
+  uint32_t id1 = (0x01020101 << 3) | 0x04; // 0x0810080C
+  uint32_t id2 = (0x01020201 << 3) | 0x04; // 0x0810100C
 
   CAN__FilterConfig.FilterIdHigh = (id1 >> 16) & 0xFFFF;     // 0x0810
-  CAN__FilterConfig.FilterIdLow = id1 & 0xFFFF;              // 0x080E
+  CAN__FilterConfig.FilterIdLow = id1 & 0xFFFF;              // 0x080C
   CAN__FilterConfig.FilterMaskIdHigh = (id2 >> 16) & 0xFFFF; // 0x0810
-  CAN__FilterConfig.FilterMaskIdLow = id2 & 0xFFFF;          // 0x0816
+  CAN__FilterConfig.FilterMaskIdLow = id2 & 0xFFFF;          // 0x100C
   {
     Error_Handler();
   }
